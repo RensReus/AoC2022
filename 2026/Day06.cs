@@ -20,9 +20,10 @@ class Day06 : BaseDay
 
         for (var i = 0; i < center; i++)
         {
-            var diagonal = connections.Single(x => x.Key != prev.Key && x.Value.Intersect(prev.Value).Count() == 2);
-            var cleanedConnections = connections[diagonal.Key].Except(prev.Value).ToHashSet();
-            prev = new KeyValuePair<int, HashSet<int>>(diagonal.Key, cleanedConnections);
+            var prevConn = prev.Value;
+            var nextKey = connections[prevConn.First()].Intersect(connections[prevConn.Last()]).Single(key => key != prev.Key);
+            var nextValues = connections[nextKey].Except(prev.Value).ToHashSet();
+            prev = new KeyValuePair<int, HashSet<int>>(nextKey, nextValues);
         }
 
         return prev.Key;
