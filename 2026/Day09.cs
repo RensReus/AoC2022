@@ -31,7 +31,7 @@ class Day09 : BaseDay
         var rowCount = inputLines.Count;
         var colCount = inputLines[0].Length;
         var (grid, open) = BuildGrid(inputLines);
-        var connections = GetConnections(grid);
+        Dictionary<(int, int), (int, int)> connections = part2 ? GetConnections(grid) : [];
         PlacePossibilities(grid, rowCount, colCount, open, part2, connections);
         return CalculateCost(grid, rowCount, colCount);
     }
