@@ -127,6 +127,7 @@ partial class Day11 : BaseDay
     {
         var combined = new List<(long Low, long High)>();
         // ranges sorteren zodat je eerder kan stoppen/binary search voor het vinden van relevante mogelijke overlaps
+        // overlap kan niet want 2 verschillende acc1 kunnen niet dezelfde acc0 hebben 
         foreach (var r in nextPossibleRanges)
         {
             var newCombined = new List<(long Low, long High)>();
